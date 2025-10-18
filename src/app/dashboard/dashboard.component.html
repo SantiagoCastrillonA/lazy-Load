@@ -1,0 +1,14 @@
+<div class="dashboard-container">
+    <h1>Dashboard</h1>
+    <div class="auth-section">
+        <button *ngIf="!isAuthenticated()" (click)="login()" class="login-btn">Login</button>
+        <button *ngIf="isAuthenticated()" (click)="logout()" class="logout-btn">Logout</button>
+        <p *ngIf="isAuthenticated()" class="status">Status: Logged In</p>
+        <p *ngIf="!isAuthenticated()" class="status">Status: Not Logged In</p>
+    </div>
+    <nav class="nav-menu">
+        <a routerLink="/users" class="nav-link">Users</a>
+        <a routerLink="/posts" class="nav-link">Posts</a>
+    </nav>
+    <router-outlet></router-outlet>
+</div>
